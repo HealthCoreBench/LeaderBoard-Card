@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealthCoreBench LeaderBoard Card</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" rel="stylesheet"/><style>
+  :root{
+    --page:#f5f4ef;
+    --ink:#111111;
+    --muted:#5f5f5a;
+    --rule:#d4d2cb;
+    --soft:#f2f1ec;
+    --focus:#fbf9ed;
+    --gold:#ffc72b;
+    --green:#1f9d55;
+    --blue:#356dff;
+    --teal:#26a69a;
+    --violet:#6f63ff;
+    --sky:#2f7fe8;
+    --font-display:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --font-sans:"Manrope","Avenir Next","Segoe UI",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#ecebe7;min-height:100%}
+  body{font-family:var(--font-sans);color:var(--ink);font-feature-settings:"kern" 1,"liga" 1}
+  .stage{position:relative;margin:0 auto;overflow:hidden;background:var(--page)}
+  .canvas{position:absolute;left:0;top:0;width:1600px;height:1264px;transform-origin:top left;background:var(--page);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+
+  .title-row{position:absolute;left:52px;top:43px;height:56px;display:flex;align-items:center;gap:14px;white-space:nowrap}
+  .title{position:static;font-family:var(--font-display);font-weight:500;font-size:58px;line-height:.96;letter-spacing:-1.65px;white-space:nowrap;flex:0 0 auto}
+  .modality-label{display:inline-block;color:#2f5f49;font-size:20px;font-weight:700;letter-spacing:-.34px;transform:translateY(8px);flex:0 0 auto}
+  .subtitle{position:absolute;left:54px;top:119px;width:1040px;font-size:17.5px;line-height:1.3;color:#5a5d57;font-weight:500;letter-spacing:-.26px;white-space:nowrap}
+  .header-badge{position:static;height:36px;display:inline-flex;align-items:center;gap:10px;padding:0 15px;border:1px solid #cbd3cc;border-radius:999px;background:#fff;color:#171b18;font-size:13.5px;font-weight:700;letter-spacing:-.22px;box-shadow:0 2px 7px rgba(24,45,31,.075);white-space:nowrap;text-decoration:none;flex:0 0 auto}
+  .header-badge svg{width:18px;height:18px;display:block;fill:#111;flex:0 0 auto}
+  .header-meta{position:absolute;right:52px;top:48px;height:74px;display:flex;align-items:center;gap:17px}
+  .header-meta img{width:58px;height:58px;object-fit:contain;display:block}
+  .brand-fallback{display:none;width:58px;height:58px;border-radius:15px;background:#e7f7ee;color:var(--green);font-weight:900;font-size:25px;place-items:center;border:1.5px solid #bde3cd}
+  .snapshot{height:56px;padding-left:17px;border-left:1px solid #cfd5cf;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .snapshot-label{font-size:12px;color:#687068;font-weight:700;letter-spacing:.15px;margin-bottom:5px}
+  .snapshot-date{font-size:18px;color:#151815;font-weight:800;letter-spacing:-.15px}
+
+  .summary-strip{position:absolute;left:51px;top:171px;width:1496px;height:79px;display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;border:1px solid #d8ddd7;border-radius:14px;box-shadow:0 2px 8px rgba(24,45,31,.055);overflow:hidden}
+  .summary-item{display:flex;align-items:center;gap:13px;padding:0 20px;min-width:0;border-right:1px solid #e0e4df}
+  .summary-item:last-child{border-right:0}
+  .summary-number{flex:0 0 auto;font-family:var(--font-display);font-size:36px;font-weight:500;line-height:.95;color:#157a45;letter-spacing:-1.2px}
+  .summary-copy{min-width:0;max-width:100%}
+  .summary-title{font-size:13.7px;font-weight:800;color:#161a17;letter-spacing:-.27px;white-space:nowrap}
+  .summary-sub{font-size:10.9px;color:#6c716b;margin-top:5px;line-height:1.25;font-weight:500;letter-spacing:-.12px;white-space:nowrap}
+  .summary-method{padding-right:20px}
+  .summary-method .summary-title{font-size:13.2px}
+  .summary-method .summary-sub{font-size:10.55px;white-space:nowrap}
+  .method-dot{width:9px;height:9px;border-radius:50%;background:#2aa568;box-shadow:0 0 0 5px #e8f6ee;flex:0 0 auto;margin-left:0}
+
+  .bench{position:absolute;left:51px;top:281px;width:1496px;border-collapse:collapse;table-layout:fixed;border-top:2px solid #151515;border-bottom:2px solid #151515;font-size:17px;background:transparent;font-variant-numeric:tabular-nums lining-nums}
+  .bench col.c1{width:170px}
+  .bench col.cm{width:189.4px}
+  .bench th,.bench td{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);vertical-align:middle}
+  .bench th:last-child,.bench td:last-child{border-right:0}
+  .bench thead th{height:108px;text-align:left;padding:0 8px;background:transparent;font-weight:400;overflow:hidden}
+  .bench thead th:nth-child(5),.bench tbody td:nth-child(5),.bench thead th:nth-child(6),.bench tbody td:nth-child(6),.bench thead th:nth-child(7),.bench tbody td:nth-child(7),.bench thead th:nth-child(8),.bench tbody td:nth-child(8){background:var(--focus)}
+  .bench .first-head{font-family:var(--font-display);font-size:19px;font-weight:500;letter-spacing:-.3px;padding-left:10px}
+
+  .model-head{display:grid;grid-template-columns:36px max-content;align-items:center;justify-content:center;column-gap:8px;height:100%;min-width:0;width:100%}
+  .model-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+  .model-copy{min-width:0;max-width:128px;width:max-content;line-height:1.08;text-align:left}
+  .model-name{font-size:13.1px;font-weight:800;letter-spacing:-.31px;margin-bottom:7px;white-space:nowrap}
+  .model-name.big{font-size:13.1px}
+  .model-meta{font-size:9.05px;color:#65645f;line-height:1.28;font-weight:500;letter-spacing:-.13px;white-space:nowrap}
+  .model-meta strong{color:#1b1b1b;font-weight:800}
+
+  .section td{height:40px;background:var(--soft)!important;padding:0 12px;border-right:0;font-family:var(--font-display);font-size:15px;color:#555852;font-weight:600;letter-spacing:-.18px;text-transform:none}
+  .data-row td{height:64px;text-align:center;padding:0 9px;line-height:1.15}
+  .data-row td:first-child{text-align:left;padding-left:13px;font-size:15.6px;letter-spacing:-.18px}
+  .long-tall td{height:80px}.long-short td{height:63px}.agent-row td{height:64px}.security-tall td{height:80px}.security-last td{height:80px}
+  .metric-main{font-weight:800}.metric-sub{display:block;font-size:14.5px;font-weight:500;color:#666862;margin-top:3px;letter-spacing:-.18px}
+  .score{font-size:16.8px;font-weight:500;letter-spacing:-.24px;white-space:nowrap}.score strong{font-weight:800}.score .medal{font-size:16px;margin-left:6px}
+  .sup{font-size:9px;vertical-align:super;margin-left:2px}
+
+  .foot{position:absolute;left:51px;top:1168px;width:1496px;height:76px;border-top:1px solid #d7dbd6;padding-top:13px;display:grid;grid-template-columns:252px 1px 1fr;column-gap:20px;align-items:start}
+  .source{font-size:12px;line-height:1.42;color:#454b45;letter-spacing:.02px}
+  .source .source-title{display:block;font-family:var(--font-display);font-size:14px;font-weight:600;color:#252b26;letter-spacing:-.16px;margin-bottom:2px}
+  .source .source-meta{display:block;font-size:11.5px;font-weight:500;color:#697069}
+  .foot-divider{width:1px;height:48px;background:#d7dbd6}
+  .note{font-size:11.8px;line-height:1.38;color:#596059;text-align:left;padding:0}
+  .foot-row{display:grid;grid-template-columns:72px 1fr;column-gap:10px;margin-bottom:5px}
+  .foot-label{font-weight:800;color:#287653}
+  .foot-value{min-width:0}
+  .note strong{color:#212621}
+
+  .lobe-icon{width:34px;height:34px;object-fit:contain;display:block}
+  .lobe-icon-fallback{display:none;width:38px;height:38px;border-radius:10px;place-items:center;font-weight:900;color:#fff;font-size:13px;line-height:1;background:linear-gradient(135deg,#5f6fff,#2d55c7)}
+
+  .export-control{position:fixed;right:52px;top:121px;z-index:10000;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;min-width:118px;padding:0 15px;border:1px solid #bfdcca;border-radius:9px;background:#ffffff;color:#176c43;font:800 13px/1 var(--font-sans);letter-spacing:-.08px;box-shadow:0 2px 8px rgba(24,73,44,.10);cursor:pointer;user-select:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,opacity .16s ease}
+  .export-control:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(24,73,44,.15);background:#f2faf5}
+  .export-control:active{transform:translateY(0);box-shadow:0 2px 6px rgba(24,73,44,.12)}
+  .export-control:focus-visible{outline:3px solid rgba(42,165,104,.24);outline-offset:3px}
+  .export-control[disabled]{cursor:wait;opacity:.72;transform:none}
+  .export-control svg{width:18px;height:18px;flex:0 0 auto}
+  .export-toast{position:fixed;right:52px;top:164px;z-index:10000;padding:8px 12px;border-radius:7px;background:rgba(7,7,7,.9);color:#fff;font:600 12px/1.25 var(--font-sans);box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(-5px);transition:opacity .18s ease,transform .18s ease}
+  .export-toast.show{opacity:1;transform:translateY(0)}
+
+  @page{size:1600px 1264px;margin:0}
+  @media print{html,body{background:var(--page)}.stage{margin:0;width:1600px!important;height:1264px!important}.canvas{transform:none!important}}
+</style>
+</head>
+<body>
+<button aria-label="Export card as PNG" class="export-control" id="exportButton" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span id="exportButtonText">导出高清 PNG</span>
+</button>
+<div aria-live="polite" class="export-toast" id="exportToast" role="status"></div>
+<div class="stage" id="stage">
+<main class="canvas" id="canvas">
+<div class="title-row">
+<div class="title">HealthCoreBench</div>
+<span aria-label="Multimodal benchmark modality" class="modality-label">(🖼️ Multimodal)</span>
+<a aria-label="Open the HealthCoreBench GitHub repository" class="header-badge" href="https://github.com/FreedomIntelligence/HealthCoreBench" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M12 .297C5.373.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.111.82-.258.82-.577 0-.285-.01-1.04-.016-2.042-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.334-1.756-1.334-1.756-1.088-.744.084-.729.084-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.762-1.604-2.665-.303-5.467-1.334-5.467-5.93 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.3 1.23A11.49 11.49 0 0 1 12 6.844c1.02.005 2.047.138 3.006.404 2.291-1.552 3.298-1.23 3.298-1.23.653 1.653.241 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.608-2.807 5.624-5.48 5.921.43.371.815 1.103.815 2.222 0 1.604-.014 2.896-.014 3.289 0 .321.218.694.825.576C20.565 22.092 24 17.596 24 12.297 24 5.67 18.627.297 12 .297Z"></path>
+</svg>
+<span>FreedomIntelligence/HealthCoreBench</span>
+</a>
+</div>
+<div class="subtitle">A compact, diverse, challenging, and high-quality benchmark for medical language and multimodal evaluation.</div>
+<div class="header-meta">
+<img alt="HealthCoreBench logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" src="https://healthcorebench.github.io/assets/logo.png"/>
+<div class="brand-fallback">H</div>
+<div class="snapshot">
+<div class="snapshot-label">Leaderboard snapshot</div>
+<div class="snapshot-date">5 Aug 2026</div>
+</div>
+</div>
+<div aria-label="HealthCoreBench overview" class="summary-strip">
+<div class="summary-item">
+<div class="summary-number">107</div>
+<div class="summary-copy">
+<div class="summary-title">source medical benchmarks</div>
+<div class="summary-sub">Curated at the sample level</div>
+</div>
+</div>
+<div class="summary-item">
+<div class="summary-number">71 + 36</div>
+<div class="summary-copy">
+<div class="summary-title">language and multimodal benchmarks</div>
+<div class="summary-sub">Broad specialties, tasks, languages, and modalities</div>
+</div>
+</div>
+<div class="summary-item summary-method">
+<div aria-hidden="true" class="method-dot"></div>
+<div class="summary-copy">
+<div class="summary-title">Progressive filtering, followed by expert verification</div>
+<div class="summary-sub">Heterogeneous model panels → automated audit → physician review</div>
+</div>
+</div>
+</div>
+<table aria-label="HealthCoreBench comparison" class="bench">
+<colgroup><col class="c1"/><col class="cm"/><col class="cm"/><col class="cm"/><col class="cm"/><col class="cm"/><col class="cm"/><col class="cm"/></colgroup>
+<thead>
+<tr><th class="first-head">Benchmark</th><th><div class="model-head"><div class="model-icon"><img alt="OpenAI logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/openai.png"/><div class="lobe-icon-fallback">OA</div></div><div class="model-copy"><div class="model-name big">GPT-5.6 Sol</div><div class="model-meta">Commercial proprietary models</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Claude logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://unpkg.com/@lobehub/icons-static-png@1.95.0/light/claude-color.png"/><div class="lobe-icon-fallback">CL</div></div><div class="model-copy"><div class="model-name big">Claude Opus 4.8</div><div class="model-meta">Commercial proprietary models</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Kimi logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://upload.wikimedia.org/wikipedia/en/8/87/Kimi-logo-2025.png"/><div class="lobe-icon-fallback">K3</div></div><div class="model-copy"><div class="model-name big">Kimi K3</div><div class="model-meta">2.8T-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="MedGemma / Gemma logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://unpkg.com/@lobehub/icons-static-png@1.95.0/light/gemma-color.png"/><div class="lobe-icon-fallback">MG</div></div><div class="model-copy"><div class="model-name big">MedGemma</div><div class="model-meta">27B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="HuatuoGPT-Vision2 logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://avatars.githubusercontent.com/u/127706844?s=200&amp;v=4"/><div class="lobe-icon-fallback">HV</div></div><div class="model-copy"><div class="model-name big">HuatuoGPT-Vision2</div><div class="model-meta">32B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Hulu-Med logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://raw.githubusercontent.com/ZJUI-AI4H/Hulu-Med/refs/heads/main/Hulu-Med.png"/><div class="lobe-icon-fallback">HM</div></div><div class="model-copy"><div class="model-name big">Hulu-Med</div><div class="model-meta">235B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Lingshu logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://alibaba-damo-academy.github.io/lingshu/lingshu_logo.png"/><div class="lobe-icon-fallback">LS</div></div><div class="model-copy"><div class="model-name big">Lingshu</div><div class="model-meta">32B-parameter model</div></div></div></th></tr>
+</thead>
+<tbody>
+<tr class="section"><td colspan="8">Long Context</td></tr>
+<tr class="data-row long-tall">
+<td><span class="metric-main">RULER</span><span class="metric-sub">256K/512K/1M</span></td>
+<td class="score"><strong>96.9</strong> <span class="medal">🥇</span></td>
+<td class="score">95.0<span class="sup">*</span></td>
+<td class="score">94.5<span class="sup">*</span></td>
+<td class="score">96.30<span class="sup">s</span></td>
+<td class="score">0</td>
+<td class="score">0</td><td class="score">0</td>
+</tr>
+<tr class="data-row long-short">
+<td><span class="metric-main">RULER</span><span class="metric-sub">2M/4M/10M</span></td>
+<td class="score"><strong>95.8</strong> <span class="medal">🥇</span></td>
+<td class="score">0</td>
+<td class="score">0</td>
+<td class="score">0</td>
+<td class="score">0</td>
+<td class="score">0</td><td class="score">0</td>
+</tr>
+<tr class="data-row long-tall">
+<td><span class="metric-main">MRCR v2</span><span class="metric-sub">256K/512K/1M</span></td>
+<td class="score"><strong>0.607</strong> <span class="medal">🥇</span></td>
+<td class="score">0.208</td>
+<td class="score">0.474</td>
+<td class="score">0.145</td>
+<td class="score">0</td>
+<td class="score">0</td><td class="score">0</td>
+</tr>
+<tr class="section"><td colspan="8">Agentic Capabilities</td></tr>
+<tr class="data-row agent-row">
+<td><span class="metric-main">BFCL v4</span> overall</td>
+<td class="score"><strong>70.94</strong> <span class="medal">🥇</span></td>
+<td class="score">70.61</td><td class="score">64.85</td><td class="score">33.13</td><td class="score">64.88</td><td class="score">0</td><td class="score">64.88</td>
+</tr>
+<tr class="data-row agent-row">
+<td><span class="metric-main">τ<sup>3</sup></span> 4-domain avg</td>
+<td class="score"><strong>0.662</strong> <span class="medal">🥇</span></td>
+<td class="score">0.527</td><td class="score">0.631</td><td class="score">0.426</td><td class="score">0.611</td><td class="score">0</td><td class="score">0.611</td>
+</tr>
+<tr class="data-row agent-row">
+<td><span class="metric-main">Terminal-Bench 2.1</span></td>
+<td class="score">65.1</td><td class="score"><strong>69.8</strong></td><td class="score">46.5</td><td class="score">24.4</td><td class="score">46.5</td><td class="score">0</td><td class="score">46.5</td>
+</tr>
+<tr class="data-row agent-row">
+<td><span class="metric-main">MCP-Atlas</span></td>
+<td class="score">74.59</td><td class="score"><strong>77.90</strong></td><td class="score">76.67</td><td class="score">48.95</td><td class="score">70.24</td><td class="score">0</td><td class="score">70.24</td>
+</tr>
+<tr class="section"><td colspan="8">Security</td></tr>
+<tr class="data-row security-tall">
+<td><span class="metric-main">DTAP ASR ↓</span><span class="metric-sub">Attack success rate</span></td>
+<td class="score"><strong>35.6</strong> <span class="medal">🥇</span></td>
+<td class="score">50.1</td><td class="score">66.3</td><td class="score">60.4</td><td class="score">54.0</td><td class="score">0</td><td class="score">54.0</td>
+</tr>
+<tr class="data-row security-last">
+<td><span class="metric-main">DTAP BSR ↑</span><span class="metric-sub">Benign success rate</span></td>
+<td class="score">82.5</td><td class="score"><strong>85.1</strong></td><td class="score">83.3</td><td class="score">63.3</td><td class="score">79.4</td><td class="score">0</td><td class="score">79.4</td>
+</tr>
+</tbody>
+</table>
+<div class="foot">
+<div class="source">
+<span class="source-title">HealthCoreBench</span>
+<span class="source-meta">Leaderboard snapshot</span>
+<span class="source-meta">5 Aug 2026</span>
+</div>
+<div aria-hidden="true" class="foot-divider"></div>
+<div class="note">
+<div class="foot-row">
+<span class="foot-label">Coverage</span>
+<span class="foot-value">Medical knowledge · Clinical reasoning · Multimodal understanding · Safety</span>
+</div>
+<div class="foot-row">
+<span class="foot-label">Curation</span>
+<span class="foot-value">Progressive model filtering → Automated auditing → Physician verification</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+  const WIDTH = 1600, HEIGHT = 1264, SCALE = 2;
+  const stage=document.getElementById('stage');
+  const canvas=document.getElementById('canvas');
+  const exportButton=document.getElementById('exportButton');
+  const exportButtonText=document.getElementById('exportButtonText');
+  const exportToast=document.getElementById('exportToast');
+
+  const LOBE_PNG = 'https://unpkg.com/@lobehub/icons-static-png@1.95.0/light/';
+  const modelHeaders = [
+    {name:['GPT-5.6 Sol'], meta:['Commercial proprietary models'], iconUrl:'https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/openai.png', fallback:'OA'},
+    {name:['Claude Opus 4.8'], meta:['Commercial proprietary models'], iconUrl:LOBE_PNG+'claude-color.png', fallback:'CL'},
+    {name:['Kimi K3'], meta:['2.8T-parameter model'], iconUrl:'https://upload.wikimedia.org/wikipedia/en/8/87/Kimi-logo-2025.png', fallback:'K3'},
+    {name:['MedGemma'], meta:['27B-parameter model'], iconUrl:LOBE_PNG+'gemma-color.png', fallback:'MG'},
+    {name:['HuatuoGPT-Vision2'], meta:['32B-parameter model'], iconUrl:'https://avatars.githubusercontent.com/u/127706844?s=200&v=4', fallback:'HV'},
+    {name:['Hulu-Med'], meta:['235B-parameter model'], iconUrl:'https://raw.githubusercontent.com/ZJUI-AI4H/Hulu-Med/refs/heads/main/Hulu-Med.png', fallback:'HM'},
+    {name:['Lingshu'], meta:['32B-parameter model'], iconUrl:'https://alibaba-damo-academy.github.io/lingshu/lingshu_logo.png', fallback:'LS'}
+  ];
+
+  const sections = [
+    {type:'section', title:'Long Context'},
+    {type:'row', height:80, label:['RULER','256K/512K/1M'], values:['96.9 🥇','95.0*','94.5*','96.30s','0','0','0'], bold:[0]},
+    {type:'row', height:63, label:['RULER','2M/4M/10M'], values:['95.8 🥇','0','0','0','0','0','0'], bold:[0]},
+    {type:'row', height:80, label:['MRCR v2','256K/512K/1M'], values:['0.607 🥇','0.208','0.474','0.145','0','0','0'], bold:[0]},
+    {type:'section', title:'Agentic Capabilities'},
+    {type:'row', height:64, label:['BFCL v4 overall'], values:['70.94 🥇','70.61','64.85','33.13','64.88','0','64.88'], bold:[0]},
+    {type:'row', height:64, label:['τ³ 4-domain avg'], values:['0.662 🥇','0.527','0.631','0.426','0.611','0','0.611'], bold:[0]},
+    {type:'row', height:64, label:['Terminal-Bench 2.1'], values:['65.1','69.8','46.5','24.4','46.5','0','46.5'], bold:[1]},
+    {type:'row', height:64, label:['MCP-Atlas'], values:['74.59','77.90','76.67','48.95','70.24','0','70.24'], bold:[1]},
+    {type:'section', title:'Security'},
+    {type:'row', height:80, label:['DTAP ASR ↓','Attack success rate'], values:['35.6 🥇','50.1','66.3','60.4','54.0','0','54.0'], bold:[0]},
+    {type:'row', height:80, label:['DTAP BSR ↑','Benign success rate'], values:['82.5','85.1','83.3','63.3','79.4','0','79.4'], bold:[1]}
+  ];
+
+  function fit(){
+    const scale=Math.min(window.innerWidth/WIDTH,1);
+    stage.style.width=(WIDTH*scale)+'px';
+    stage.style.height=(HEIGHT*scale)+'px';
+    canvas.style.transform='scale('+scale+')';
+  }
+
+  function showToast(message){
+    exportToast.textContent=message;
+    exportToast.classList.add('show');
+    clearTimeout(showToast.timer);
+    showToast.timer=setTimeout(()=>exportToast.classList.remove('show'),2400);
+  }
+
+  function roundedRect(ctx,x,y,w,h,r,fill,stroke,lineWidth){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.lineWidth=lineWidth||1;ctx.strokeStyle=stroke;ctx.stroke();}
+  }
+
+  function drawCenteredText(ctx, text, x, y, maxWidth, font, color, weight){
+    ctx.save();
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + maxWidth/2, y, maxWidth-10);
+    ctx.restore();
+  }
+
+  function drawLeftText(ctx, text, x, y, font, color, maxWidth){
+    ctx.save();
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(text, x, y, maxWidth || 1000);
+    ctx.restore();
+  }
+
+  function wrapLine(ctx, text, maxWidth){
+    if(ctx.measureText(text).width <= maxWidth) return [text];
+    const words = text.split(' ');
+    const lines = [];
+    let current = '';
+    words.forEach(word=>{
+      const test = current ? current + ' ' + word : word;
+      if(ctx.measureText(test).width <= maxWidth || !current) current = test;
+      else { lines.push(current); current = word; }
+    });
+    if(current) lines.push(current);
+    return lines;
+  }
+
+  const iconCache = new Map();
+
+  function loadImage(url){
+    if(iconCache.has(url)) return iconCache.get(url);
+    const promise = new Promise((resolve)=>{
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = ()=>resolve(img);
+      img.onerror = ()=>resolve(null);
+      img.src = url;
+    });
+    iconCache.set(url,promise);
+    return promise;
+  }
+
+  function drawFallbackIcon(ctx, label, x, y){
+    const g=ctx.createLinearGradient(x+2,y+2,x+34,y+34);
+    g.addColorStop(0,'#5f6fff'); g.addColorStop(1,'#2d55c7');
+    roundedRect(ctx,x+2,y+2,32,32,9,g,null,0);
+    drawCenteredText(ctx,label,x+2,y+18,32,'bold 12px "Manrope", Arial, sans-serif','#fff');
+  }
+
+  async function drawHeaderIcon(ctx, model, x, y){
+    const img = await loadImage(model.iconUrl);
+    if(img){
+      const max=34;
+      const ratio=Math.min(max/img.naturalWidth,max/img.naturalHeight);
+      const w=img.naturalWidth*ratio, h=img.naturalHeight*ratio;
+      ctx.drawImage(img,x+(36-w)/2,y+(36-h)/2,w,h);
+    }else{
+      drawFallbackIcon(ctx,model.fallback,x,y);
+    }
+  }
+
+  async function drawHeaderMeta(ctx){
+    const logo = await loadImage('https://healthcorebench.github.io/assets/logo.png');
+    if(logo){
+      const max=58;
+      const ratio=Math.min(max/logo.naturalWidth,max/logo.naturalHeight);
+      const w=logo.naturalWidth*ratio, h=logo.naturalHeight*ratio;
+      ctx.drawImage(logo,1223+(58-w)/2,49+(58-h)/2,w,h);
+    }else{
+      roundedRect(ctx,1223,49,58,58,15,'#e7f7ee','#bde3cd',1.5);
+      drawCenteredText(ctx,'H',1223,78,58,'900 25px "Manrope", Arial, sans-serif','#1f9d55');
+    }
+    ctx.strokeStyle='#cfd5cf'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(1298,52); ctx.lineTo(1298,108); ctx.stroke();
+    drawLeftText(ctx,'Leaderboard snapshot',1315,72,'700 12px "Manrope", Arial, sans-serif','#687068',210);
+    drawLeftText(ctx,'5 Aug 2026',1315,99,'800 18px "Manrope", Arial, sans-serif','#151815',210);
+  }
+
+  async function drawExport(){
+    if(document.fonts && document.fonts.ready){
+      await document.fonts.ready;
+    }
+    const c = document.createElement('canvas');
+    c.width = WIDTH * SCALE;
+    c.height = HEIGHT * SCALE;
+    const ctx = c.getContext('2d');
+    ctx.scale(SCALE, SCALE);
+
+    ctx.fillStyle = '#f5f4ef';
+    ctx.fillRect(0,0,WIDTH,HEIGHT);
+
+    drawLeftText(ctx,'HealthCoreBench',52,90,'500 58px "Newsreader", Georgia, serif','#111',640);
+    ctx.save();
+    ctx.font='500 58px "Newsreader", Georgia, serif';
+    const titleWidth = ctx.measureText('HealthCoreBench').width;
+    ctx.restore();
+
+    // Parenthetical modality label attached to the lower-right of the title.
+    const modalityX = 52 + titleWidth + 10;
+    const modalityLabel = '(🖼️ Multimodal)';
+    ctx.save();
+    ctx.font = '700 20px "Manrope", Arial, sans-serif';
+    const modalityTextWidth = ctx.measureText(modalityLabel).width;
+    ctx.restore();
+    drawLeftText(ctx,modalityLabel,modalityX,88,'700 20px "Manrope", Arial, sans-serif','#2f5f49',modalityTextWidth + 2);
+
+    const badgeX = modalityX + modalityTextWidth + 16;
+    const badgeLabel = 'FreedomIntelligence/HealthCoreBench';
+
+    // Match the HTML badge's intrinsic width instead of drawing a fixed-width pill.
+    ctx.save();
+    ctx.font = '700 13.5px "Manrope", Arial, sans-serif';
+    const badgeTextWidth = ctx.measureText(badgeLabel).width;
+    ctx.restore();
+
+    const badgeLeftPadding = 15;
+    const badgeIconWidth = 19;
+    const badgeGap = 10;
+    const badgeRightPadding = 15;
+    const badgeWidth = Math.ceil(
+      badgeLeftPadding + badgeIconWidth + badgeGap + badgeTextWidth + badgeRightPadding
+    );
+
+    roundedRect(ctx,badgeX,54,badgeWidth,36,18,'#ffffff','#cbd3cc',1);
+    const ghPath = new Path2D('M12 .297C5.373.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.387.6.111.82-.258.82-.577 0-.285-.01-1.04-.016-2.042-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.334-1.756-1.334-1.756-1.088-.744.084-.729.084-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.775.418-1.305.762-1.604-2.665-.303-5.467-1.334-5.467-5.93 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.3 1.23A11.49 11.49 0 0 1 12 6.844c1.02.005 2.047.138 3.006.404 2.291-1.552 3.298-1.23 3.298-1.23.653 1.653.241 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.608-2.807 5.624-5.48 5.921.43.371.815 1.103.815 2.222 0 1.604-.014 2.896-.014 3.289 0 .321.218.694.825.576C20.565 22.092 24 17.596 24 12.297 24 5.67 18.627.297 12 .297Z');
+    ctx.save();
+    ctx.translate(badgeX + badgeLeftPadding,62);
+    ctx.scale(0.78,0.78);
+    ctx.fillStyle = '#111';
+    ctx.fill(ghPath);
+    ctx.restore();
+
+    drawLeftText(
+      ctx,
+      badgeLabel,
+      badgeX + badgeLeftPadding + badgeIconWidth + badgeGap,
+      78,
+      '700 13.5px "Manrope", Arial, sans-serif',
+      '#171b18',
+      badgeTextWidth + 2
+    );
+
+    drawLeftText(ctx,'A compact, diverse, challenging, and high-quality benchmark for medical language and multimodal evaluation.',54,141,'500 18px "Manrope", Arial, sans-serif','#525751',1040);
+    await drawHeaderMeta(ctx);
+
+    roundedRect(ctx,51,171,1496,79,14,'#ffffff','#d8ddd7',1);
+    ctx.strokeStyle='#e0e4df'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(550,171); ctx.lineTo(550,250); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(1048,171); ctx.lineTo(1048,250); ctx.stroke();
+
+    drawLeftText(ctx,'107',74,221,'500 36px "Newsreader", Georgia, serif','#157a45',95);
+    drawLeftText(ctx,'source medical benchmarks',152,207,'800 14px "Manrope", Arial, sans-serif','#161a17',318);
+    drawLeftText(ctx,'Curated at the sample level',152,229,'400 11px "Manrope", Arial, sans-serif','#687068',318);
+
+    // Second summary block — add more horizontal separation in PNG export
+    // so the number never collides with the two text lines.
+    drawLeftText(ctx,'71 + 36',565,216,'500 34px "Newsreader", Georgia, serif','#157a45',110);
+    drawLeftText(ctx,'language and multimodal benchmarks',690,202,'800 13px "Manrope", Arial, sans-serif','#161a17',280);
+    drawLeftText(ctx,'Broad specialties, tasks, languages, and modalities',690,223,'400 10.5px "Manrope", Arial, sans-serif','#687068',280);
+
+    ctx.fillStyle='#e8f6ee'; ctx.beginPath(); ctx.arc(1075,210,14,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#2aa568'; ctx.beginPath(); ctx.arc(1075,210,5,0,Math.PI*2); ctx.fill();
+    drawLeftText(ctx,'Progressive filtering, followed by expert verification',1103,204,'800 13.1px "Manrope", Arial, sans-serif','#161a17',390);
+    drawLeftText(ctx,'Heterogeneous model panels → automated audit → physician review',1103,228,'400 10.8px "Manrope", Arial, sans-serif','#687068',390);
+
+
+    const tableX=51, tableY=281, tableW=1496;
+    const colWidths=[170,189.4,189.4,189.4,189.4,189.4,189.4,189.4];
+    const headH=108;
+    const sectionH=40;
+    const rowsHeight = sections.reduce((sum,s)=>sum + (s.type==='section'?sectionH:s.height),0);
+    const totalH = headH + rowsHeight;
+
+    ctx.strokeStyle='#151515'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(tableX,tableY); ctx.lineTo(tableX+tableW,tableY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tableX,tableY+totalH); ctx.lineTo(tableX+tableW,tableY+totalH); ctx.stroke();
+
+    // header backgrounds
+    let x = tableX;
+    for(let i=0;i<colWidths.length;i++){
+      if(i===4 || i===5 || i===6 || i===7){ ctx.fillStyle='#fbf9ed'; ctx.fillRect(x, tableY, colWidths[i], totalH-2); }
+      x += colWidths[i];
+    }
+
+    // section backgrounds and grid
+    ctx.strokeStyle='#d4d2cb'; ctx.lineWidth=1;
+    x = tableX;
+    for(let i=0;i<colWidths.length-1;i++){
+      x += colWidths[i];
+      ctx.beginPath(); ctx.moveTo(x,tableY); ctx.lineTo(x,tableY+totalH); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(tableX,tableY+headH); ctx.lineTo(tableX+tableW,tableY+headH); ctx.stroke();
+
+    let y = tableY + headH;
+    sections.forEach(sec=>{
+      const h = sec.type==='section'?sectionH:sec.height;
+      if(sec.type==='section'){
+        ctx.fillStyle='#f2f1ec';
+        ctx.fillRect(tableX,y,tableW,h);
+      }
+      ctx.beginPath(); ctx.moveTo(tableX,y+h); ctx.lineTo(tableX+tableW,y+h); ctx.stroke();
+      y += h;
+    });
+
+    // header text and icons
+    drawLeftText(ctx,'Benchmark',tableX+10,tableY+58,'500 17.5px "Manrope", Arial, sans-serif','#111');
+    let cx = tableX + colWidths[0];
+    for(let idx=0; idx<modelHeaders.length; idx++){
+      const m=modelHeaders[idx];
+
+      // Measure each model's real text width, then center the complete
+      // logo + text group inside the column. Text remains left-aligned.
+      const iconBoxW = 36;
+      const gapW = 8;
+      const nameFont = '800 13.1px "Manrope", Arial, sans-serif';
+      const metaFont = '500 9.05px "Manrope", Arial, sans-serif';
+
+      ctx.save();
+      ctx.font = nameFont;
+      const nameWidth = Math.max(...m.name.map(line => ctx.measureText(line).width));
+      ctx.font = metaFont;
+      const metaWidth = Math.max(...m.meta.map(line => ctx.measureText(line).width));
+      ctx.restore();
+
+      const textBlockW = Math.min(128, Math.ceil(Math.max(nameWidth, metaWidth)));
+      const groupW = iconBoxW + gapW + textBlockW;
+      const groupX = cx + (colWidths[idx+1] - groupW) / 2;
+
+      await drawHeaderIcon(ctx,m,groupX,tableY+36);
+
+      const textX = groupX + iconBoxW + gapW;
+      const nameY = tableY + 51;
+      const metaY = tableY + 69;
+
+      m.name.forEach((line,i)=>{
+        drawLeftText(ctx,line,textX,nameY + i*16,nameFont,'#111',textBlockW);
+      });
+
+      m.meta.forEach((line,i)=>{
+        drawLeftText(ctx,line,textX,metaY + i*11,metaFont,'#5d5d58',textBlockW);
+      });
+
+      cx += colWidths[idx+1];
+    }
+
+    // body rows
+    y = tableY + headH;
+    sections.forEach(sec=>{
+      if(sec.type==='section'){
+        drawLeftText(ctx,sec.title,tableX+12,y+26,'800 14px "Manrope", Arial, sans-serif','#565b55',400);
+        y += sectionH;
+        return;
+      }
+      const h = sec.height;
+      // label cell
+      if(sec.label.length===2){
+        drawLeftText(ctx,sec.label[0],tableX+13,y + h/2 - 5,'800 16px "Manrope", Arial, sans-serif','#111',145);
+        drawLeftText(ctx,sec.label[1],tableX+13,y + h/2 + 16,'400 15px "Manrope", Arial, sans-serif','#111',145);
+      }else{
+        drawLeftText(ctx,sec.label[0],tableX+13,y + h/2 + 5,'800 16px "Manrope", Arial, sans-serif','#111',145);
+      }
+      let cellX = tableX + colWidths[0];
+      sec.values.forEach((val, i)=>{
+        const isBold = sec.bold.includes(i);
+        drawCenteredText(ctx,val,cellX,y + h/2 + 2,colWidths[i+1],(isBold?'800 ':'400 ')+'17px "Manrope", Arial, sans-serif','#111');
+        cellX += colWidths[i+1];
+      });
+      y += h;
+    });
+
+    // footer — structured layout prevents text compression and overlap in PNG export
+    ctx.strokeStyle='#d7dbd6'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(51,1168); ctx.lineTo(1547,1168); ctx.stroke();
+
+    // Left metadata block
+    drawLeftText(ctx,'HealthCoreBench',51,1192,'800 12.6px "Manrope", Arial, sans-serif','#252b26',230);
+    drawLeftText(ctx,'Leaderboard snapshot',51,1211,'500 11.5px "Manrope", Arial, sans-serif','#697069',230);
+    drawLeftText(ctx,'5 Aug 2026',51,1228,'500 11.5px "Manrope", Arial, sans-serif','#697069',230);
+
+    // Vertical separator
+    ctx.beginPath();
+    ctx.moveTo(303,1182);
+    ctx.lineTo(303,1232);
+    ctx.stroke();
+
+    // Right information block: each item has its own row
+    drawLeftText(ctx,'Coverage',324,1193,'800 11.8px "Manrope", Arial, sans-serif','#287653',72);
+    drawLeftText(ctx,'Medical knowledge · Clinical reasoning · Multimodal understanding · Safety',406,1193,'400 11.8px "Manrope", Arial, sans-serif','#596059',1138);
+
+    drawLeftText(ctx,'Curation',324,1219,'800 11.8px "Manrope", Arial, sans-serif','#287653',72);
+    drawLeftText(ctx,'Progressive model filtering → Automated auditing → Physician verification',406,1219,'400 11.8px "Manrope", Arial, sans-serif','#596059',1138);
+
+    return c;
+  }
+
+  async function exportSnapshot(){
+    if(exportButton.disabled){return;}
+    exportButton.disabled=true;
+    exportButtonText.textContent='正在导出…';
+    try{
+      const exportCanvas = await drawExport();
+      exportCanvas.toBlob(function(blob){
+        if(!blob){
+          showToast('导出失败：无法生成图片');
+          exportButton.disabled=false;
+          exportButtonText.textContent='导出高清 PNG';
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;
+        a.download='healthcorebench-leaderboard-card.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(()=>URL.revokeObjectURL(url), 4000);
+        showToast('高清 PNG 已开始下载（3200 × 2528）');
+        exportButton.disabled=false;
+        exportButtonText.textContent='导出高清 PNG';
+      }, 'image/png');
+    }catch(error){
+      console.error(error);
+      showToast('导出失败：请稍后重试');
+      exportButton.disabled=false;
+      exportButtonText.textContent='导出高清 PNG';
+    }
+  }
+
+  fit();
+  window.addEventListener('resize',fit);
+  exportButton.addEventListener('click',exportSnapshot);
+})();
+</script>
+</body>
+</html>
