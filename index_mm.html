@@ -60,14 +60,14 @@
   .bench th,.bench td{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);vertical-align:middle}
   .bench th:last-child,.bench td:last-child{border-right:0}
   .bench thead th{height:108px;text-align:left;padding:0 8px;background:transparent;font-weight:400;overflow:hidden}
-  .bench thead th:nth-child(5),.bench tbody td:nth-child(5),.bench thead th:nth-child(6),.bench tbody td:nth-child(6),.bench thead th:nth-child(7),.bench tbody td:nth-child(7),.bench thead th:nth-child(8),.bench tbody td:nth-child(8){background:var(--focus)}
   .bench .first-head{font-family:var(--font-display);font-size:19px;font-weight:500;letter-spacing:-.3px;padding-left:10px}
 
   .model-head{display:grid;grid-template-columns:36px max-content;align-items:center;justify-content:center;column-gap:8px;height:100%;min-width:0;width:100%}
   .model-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
-  .model-copy{min-width:0;max-width:128px;width:max-content;line-height:1.08;text-align:left}
+  .model-copy{min-width:0;max-width:138px;width:max-content;line-height:1.08;text-align:left}
   .model-name{font-size:13.1px;font-weight:800;letter-spacing:-.31px;margin-bottom:7px;white-space:nowrap}
   .model-name.big{font-size:13.1px}
+  .medical-mark{display:inline-block;margin-left:4px;color:#20815a;font-size:10px;font-weight:800;line-height:1;vertical-align:2px;letter-spacing:0}
   .model-meta{font-size:9.05px;color:#65645f;line-height:1.28;font-weight:500;letter-spacing:-.13px;white-space:nowrap}
   .model-meta strong{color:#1b1b1b;font-weight:800}
 
@@ -78,6 +78,9 @@
   .metric-main{font-weight:800}.metric-sub{display:block;font-size:14.5px;font-weight:500;color:#666862;margin-top:3px;letter-spacing:-.18px}
   .score{font-size:16.8px;font-weight:500;letter-spacing:-.24px;white-space:nowrap}.score strong{font-weight:800}.score .medal{font-size:16px;margin-left:6px}
   .sup{font-size:9px;vertical-align:super;margin-left:2px}
+
+  .model-legend{position:absolute;left:51px;top:1149px;width:1496px;height:19px;display:flex;align-items:center;justify-content:flex-end;gap:7px;color:#4f5650;font-size:13.5px;font-weight:700;letter-spacing:-.18px;white-space:nowrap}
+  .model-legend-mark{color:#20815a;font-size:15px;font-weight:800;line-height:1}
 
   .foot{position:absolute;left:51px;top:1168px;width:1496px;height:76px;border-top:1px solid #d7dbd6;padding-top:13px;display:grid;grid-template-columns:252px 1px 1fr;column-gap:20px;align-items:start}
   .source{font-size:12px;line-height:1.42;color:#454b45;letter-spacing:.02px}
@@ -159,7 +162,7 @@
 <table aria-label="HealthCoreBench comparison" class="bench">
 <colgroup><col class="c1"/><col class="cm"/><col class="cm"/><col class="cm"/><col class="cm"/><col class="cm"/><col class="cm"/><col class="cm"/></colgroup>
 <thead>
-<tr><th class="first-head">Benchmark</th><th><div class="model-head"><div class="model-icon"><img alt="OpenAI logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/openai.png"/><div class="lobe-icon-fallback">OA</div></div><div class="model-copy"><div class="model-name big">GPT-5.6 Sol</div><div class="model-meta">Commercial proprietary models</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Claude logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://unpkg.com/@lobehub/icons-static-png@1.95.0/light/claude-color.png"/><div class="lobe-icon-fallback">CL</div></div><div class="model-copy"><div class="model-name big">Claude Opus 4.8</div><div class="model-meta">Commercial proprietary models</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Kimi logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://upload.wikimedia.org/wikipedia/en/8/87/Kimi-logo-2025.png"/><div class="lobe-icon-fallback">K3</div></div><div class="model-copy"><div class="model-name big">Kimi K3</div><div class="model-meta">2.8T-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="MedGemma / Gemma logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://unpkg.com/@lobehub/icons-static-png@1.95.0/light/gemma-color.png"/><div class="lobe-icon-fallback">MG</div></div><div class="model-copy"><div class="model-name big">MedGemma</div><div class="model-meta">27B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="HuatuoGPT-Vision2 logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://avatars.githubusercontent.com/u/127706844?s=200&amp;v=4"/><div class="lobe-icon-fallback">HV</div></div><div class="model-copy"><div class="model-name big">HuatuoGPT-Vision2</div><div class="model-meta">32B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Hulu-Med logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://raw.githubusercontent.com/ZJUI-AI4H/Hulu-Med/refs/heads/main/Hulu-Med.png"/><div class="lobe-icon-fallback">HM</div></div><div class="model-copy"><div class="model-name big">Hulu-Med</div><div class="model-meta">235B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Lingshu logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://alibaba-damo-academy.github.io/lingshu/lingshu_logo.png"/><div class="lobe-icon-fallback">LS</div></div><div class="model-copy"><div class="model-name big">Lingshu</div><div class="model-meta">32B-parameter model</div></div></div></th></tr>
+<tr><th class="first-head">Benchmark</th><th><div class="model-head"><div class="model-icon"><img alt="OpenAI logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/openai.png"/><div class="lobe-icon-fallback">OA</div></div><div class="model-copy"><div class="model-name big">GPT-5.6 Sol</div><div class="model-meta">Commercial proprietary models</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Claude logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://unpkg.com/@lobehub/icons-static-png@1.95.0/light/claude-color.png"/><div class="lobe-icon-fallback">CL</div></div><div class="model-copy"><div class="model-name big">Claude Opus 4.8</div><div class="model-meta">Commercial proprietary models</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Kimi logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://upload.wikimedia.org/wikipedia/en/8/87/Kimi-logo-2025.png"/><div class="lobe-icon-fallback">K3</div></div><div class="model-copy"><div class="model-name big">Kimi K3</div><div class="model-meta">2.8T-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="MedGemma / Gemma logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://unpkg.com/@lobehub/icons-static-png@1.95.0/light/gemma-color.png"/><div class="lobe-icon-fallback">MG</div></div><div class="model-copy"><div class="model-name big">MedGemma<span aria-label="Specialized medical model" class="medical-mark" title="Specialized medical model">✚</span></div><div class="model-meta">27B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="HuatuoGPT-Vision2 logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://avatars.githubusercontent.com/u/127706844?s=200&amp;v=4"/><div class="lobe-icon-fallback">HV</div></div><div class="model-copy"><div class="model-name big">HuatuoGPT-Vision2<span aria-label="Specialized medical model" class="medical-mark" title="Specialized medical model">✚</span></div><div class="model-meta">32B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Hulu-Med logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://raw.githubusercontent.com/ZJUI-AI4H/Hulu-Med/refs/heads/main/Hulu-Med.png"/><div class="lobe-icon-fallback">HM</div></div><div class="model-copy"><div class="model-name big">Hulu-Med<span aria-label="Specialized medical model" class="medical-mark" title="Specialized medical model">✚</span></div><div class="model-meta">235B-parameter model</div></div></div></th><th><div class="model-head"><div class="model-icon"><img alt="Lingshu logo" class="lobe-icon" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" src="https://alibaba-damo-academy.github.io/lingshu/lingshu_logo.png"/><div class="lobe-icon-fallback">LS</div></div><div class="model-copy"><div class="model-name big">Lingshu<span aria-label="Specialized medical model" class="medical-mark" title="Specialized medical model">✚</span></div><div class="model-meta">32B-parameter model</div></div></div></th></tr>
 </thead>
 <tbody>
 <tr class="section"><td colspan="8">Long Context</td></tr>
@@ -220,7 +223,7 @@
 <td class="score">82.5</td><td class="score"><strong>85.1</strong></td><td class="score">83.3</td><td class="score">63.3</td><td class="score">79.4</td><td class="score">0</td><td class="score">79.4</td>
 </tr>
 </tbody>
-</table>
+</table><div aria-label="Legend: cross symbol indicates a specialized medical model" class="model-legend"><span aria-hidden="true" class="model-legend-mark">✚</span><span>Specialized Medical Model</span></div>
 <div class="foot">
 <div class="source">
 <span class="source-title">HealthCoreBench</span>
@@ -255,10 +258,10 @@
     {name:['GPT-5.6 Sol'], meta:['Commercial proprietary models'], iconUrl:'https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/openai.png', fallback:'OA'},
     {name:['Claude Opus 4.8'], meta:['Commercial proprietary models'], iconUrl:LOBE_PNG+'claude-color.png', fallback:'CL'},
     {name:['Kimi K3'], meta:['2.8T-parameter model'], iconUrl:'https://upload.wikimedia.org/wikipedia/en/8/87/Kimi-logo-2025.png', fallback:'K3'},
-    {name:['MedGemma'], meta:['27B-parameter model'], iconUrl:LOBE_PNG+'gemma-color.png', fallback:'MG'},
-    {name:['HuatuoGPT-Vision2'], meta:['32B-parameter model'], iconUrl:'https://avatars.githubusercontent.com/u/127706844?s=200&v=4', fallback:'HV'},
-    {name:['Hulu-Med'], meta:['235B-parameter model'], iconUrl:'https://raw.githubusercontent.com/ZJUI-AI4H/Hulu-Med/refs/heads/main/Hulu-Med.png', fallback:'HM'},
-    {name:['Lingshu'], meta:['32B-parameter model'], iconUrl:'https://alibaba-damo-academy.github.io/lingshu/lingshu_logo.png', fallback:'LS'}
+    {name:['MedGemma'], meta:['27B-parameter model'], iconUrl:LOBE_PNG+'gemma-color.png', fallback:'MG', medical:true},
+    {name:['HuatuoGPT-Vision2'], meta:['32B-parameter model'], iconUrl:'https://avatars.githubusercontent.com/u/127706844?s=200&v=4', fallback:'HV', medical:true},
+    {name:['Hulu-Med'], meta:['235B-parameter model'], iconUrl:'https://raw.githubusercontent.com/ZJUI-AI4H/Hulu-Med/refs/heads/main/Hulu-Med.png', fallback:'HM', medical:true},
+    {name:['Lingshu'], meta:['32B-parameter model'], iconUrl:'https://alibaba-damo-academy.github.io/lingshu/lingshu_logo.png', fallback:'LS', medical:true}
   ];
 
   const sections = [
@@ -486,12 +489,8 @@
     ctx.beginPath(); ctx.moveTo(tableX,tableY); ctx.lineTo(tableX+tableW,tableY); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(tableX,tableY+totalH); ctx.lineTo(tableX+tableW,tableY+totalH); ctx.stroke();
 
-    // header backgrounds
+    // White table body; medical models are identified by a small symbol.
     let x = tableX;
-    for(let i=0;i<colWidths.length;i++){
-      if(i===4 || i===5 || i===6 || i===7){ ctx.fillStyle='#fbf9ed'; ctx.fillRect(x, tableY, colWidths[i], totalH-2); }
-      x += colWidths[i];
-    }
 
     // section backgrounds and grid
     ctx.strokeStyle='#d4d2cb'; ctx.lineWidth=1;
@@ -526,14 +525,23 @@
       const nameFont = '800 13.1px "Manrope", Arial, sans-serif';
       const metaFont = '500 9.05px "Manrope", Arial, sans-serif';
 
+      const medicalMark = '✚';
+      const medicalMarkFont = '800 10px "Manrope", Arial, sans-serif';
+      const medicalMarkGap = 4;
+
       ctx.save();
       ctx.font = nameFont;
-      const nameWidth = Math.max(...m.name.map(line => ctx.measureText(line).width));
+      const rawNameWidths = m.name.map(line => ctx.measureText(line).width);
+      let nameWidth = Math.max(...rawNameWidths);
+      if(m.medical){
+        ctx.font = medicalMarkFont;
+        nameWidth += medicalMarkGap + ctx.measureText(medicalMark).width;
+      }
       ctx.font = metaFont;
       const metaWidth = Math.max(...m.meta.map(line => ctx.measureText(line).width));
       ctx.restore();
 
-      const textBlockW = Math.min(128, Math.ceil(Math.max(nameWidth, metaWidth)));
+      const textBlockW = Math.min(138, Math.ceil(Math.max(nameWidth, metaWidth)));
       const groupW = iconBoxW + gapW + textBlockW;
       const groupX = cx + (colWidths[idx+1] - groupW) / 2;
 
@@ -545,6 +553,21 @@
 
       m.name.forEach((line,i)=>{
         drawLeftText(ctx,line,textX,nameY + i*16,nameFont,'#111',textBlockW);
+        if(m.medical && i===0){
+          ctx.save();
+          ctx.font = nameFont;
+          const lineWidth = ctx.measureText(line).width;
+          ctx.restore();
+          drawLeftText(
+            ctx,
+            medicalMark,
+            textX + lineWidth + medicalMarkGap,
+            nameY - 2,
+            medicalMarkFont,
+            '#20815a',
+            12
+          );
+        }
       });
 
       m.meta.forEach((line,i)=>{
@@ -578,6 +601,33 @@
       });
       y += h;
     });
+
+    // Legend outside the table for the medical-model symbol.
+    const legendText = '✚  Specialized Medical Model';
+    ctx.save();
+    ctx.font = '700 13.5px "Manrope", Arial, sans-serif';
+    const legendWidth = ctx.measureText(legendText).width;
+    ctx.restore();
+    drawLeftText(
+      ctx,
+      legendText,
+      1547 - legendWidth,
+      1163,
+      '700 13.5px "Manrope", Arial, sans-serif',
+      '#4f5650',
+      legendWidth + 2
+    );
+
+    // Repaint the symbol in medical green while keeping the label neutral.
+    drawLeftText(
+      ctx,
+      '✚',
+      1547 - legendWidth,
+      1163,
+      '800 15px "Manrope", Arial, sans-serif',
+      '#20815a',
+      15
+    );
 
     // footer — structured layout prevents text compression and overlap in PNG export
     ctx.strokeStyle='#d7dbd6'; ctx.lineWidth=1;
